@@ -2110,6 +2110,253 @@ const REPORT_GENERATION_MESSAGES = [
   "Putting final touches on your personalized JEE strategy report..."
 ];
 
+// ---------------------------------------------------------------------------
+// MENTOR CALL MARKETING SPOTLIGHT CARD
+// ---------------------------------------------------------------------------
+const MENTOR_CALL_URL = "https://jeesociety.in/mentor-call"; // 👈 Replace with your booking link
+
+const MENTOR_CHIPS = [
+  { icon: "🎯", text: "Find your #1 weak subject" },
+  { icon: "⚡", text: "Stop silly -1 mistakes" },
+  { icon: "🗺️", text: "Chapter-wise 90-day plan" },
+  { icon: "⏱️", text: "Right balance of practice vs lectures" },
+];
+
+const MentorCallBanner = ({ studentName }) => {
+  const safeName = typeof studentName === "string" ? studentName.trim() : "";
+  const firstName = safeName ? safeName.split(/\s+/)[0] : "Aspirant";
+
+  // --- scroll-into-view trigger for the staggered chips ---
+  const cardRef = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+
+    // Respect reduced-motion: show everything immediately
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={cardRef}
+      id="mentor-call-card"
+      style={{
+        margin: "28px auto 16px auto",
+        maxWidth: "720px",
+        width: "100%",
+        boxSizing: "border-box",
+        position: "relative",
+        borderRadius: "22px",
+        background: "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+        border: "1.5px solid #e2e8f0",
+        padding: "32px 28px 26px 28px",
+        boxShadow: "0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 20px 25px -5px rgba(99, 102, 241, 0.05)",
+        overflow: "hidden",
+      }}
+    >
+      <style>{`
+        /* 1. Live dot: slow 2s ring pulse */
+        @keyframes mentor-ping {
+          0%   { transform: scale(1);   opacity: 0.7; }
+          75%, 100% { transform: scale(2.6); opacity: 0; }
+        }
+
+        /* 3. CTA shimmer: sweep takes ~1.4s, then rests (3.6s loop) */
+        @keyframes mentor-sheen {
+          0%        { transform: translateX(-160%) skewX(-20deg); }
+          40%, 100% { transform: translateX(320%)  skewX(-20deg); }
+        }
+
+        /* Arrow nudge on hover */
+        .mentor-cta .mentor-arrow {
+          display: inline-block;
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .mentor-cta:hover .mentor-arrow { transform: translateX(6px); }
+        .mentor-cta { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .mentor-cta:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 26px rgba(67, 56, 202, 0.4) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mentor-ping-ring, .mentor-sheen-layer { animation: none !important; }
+          .mentor-cta, .mentor-cta .mentor-arrow { transition: none !important; }
+        }
+      `}</style>
+
+      {/* Top Status Row */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px", marginBottom: "14px" }}>
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            background: "#ecfdf5",
+            border: "1px solid #a7f3d0",
+            padding: "4px 12px",
+            borderRadius: "9999px",
+            fontSize: "11px",
+            fontWeight: "800",
+            letterSpacing: "0.5px",
+            textTransform: "uppercase",
+            color: "#065f46",
+          }}
+        >
+          {/* Pulsing green dot with expanding ring */}
+          <span style={{ position: "relative", display: "inline-flex", width: "8px", height: "8px", flexShrink: 0 }}>
+            <span
+              className="mentor-ping-ring"
+              style={{
+                position: "absolute",
+                inset: 0,
+                borderRadius: "50%",
+                background: "#10b981",
+                animation: "mentor-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite",
+              }}
+            />
+            <span style={{ position: "relative", width: "8px", height: "8px", borderRadius: "50%", background: "#10b981" }} />
+          </span>
+          Live Booking Open • 1-on-1 Strategy Call
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11.5px", fontWeight: "700", color: "#475569" }}>
+          <span>🎓</span>
+          <span>Mentors from <b style={{ color: "#0f172a" }}>IIT Bombay & IIT Delhi</b></span>
+        </div>
+      </div>
+
+      {/* Primary Headline */}
+      <h3
+        style={{
+          fontSize: "22px",
+          fontWeight: "900",
+          color: "#0f172a",
+          lineHeight: 1.28,
+          letterSpacing: "-0.4px",
+          margin: "0 0 8px 0",
+        }}
+      >
+        Decode Your JSS Report Directly With An IITian
+      </h3>
+
+      {/* Direct Mentor Copy */}
+      <p
+        style={{
+          fontSize: "13.5px",
+          lineHeight: 1.55,
+          color: "#475569",
+          margin: "0 0 18px 0",
+          fontWeight: "500",
+        }}
+      >
+        Your report highlights the academic leaks, {firstName}. On this 30-minute private call, an IIT mentor will review your mock exam test strategy, question selection errors, and design your personal 90-day turnaround plan.
+      </p>
+
+      {/* 2. Staggered chips (fade + slide up, 100ms apart) */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: "8px",
+          marginBottom: "22px",
+        }}
+      >
+        {MENTOR_CHIPS.map((chip, i) => (
+          <div
+            key={chip.text}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "7px",
+              background: "#f1f5f9",
+              padding: "7px 11px",
+              borderRadius: "8px",
+              fontSize: "11.5px",
+              fontWeight: "700",
+              color: "#1e293b",
+              opacity: inView ? 1 : 0,
+              transform: inView ? "translateY(0)" : "translateY(14px)",
+              transition: "opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+              transitionDelay: inView ? `${i * 100}ms` : "0ms",
+            }}
+          >
+            <span>{chip.icon}</span> {chip.text}
+          </div>
+        ))}
+      </div>
+
+      {/* CTA Button */}
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+        <a
+          href={MENTOR_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mentor-cta"
+          style={{
+            position: "relative",
+            overflow: "hidden",
+            width: "100%",
+            textAlign: "center",
+            boxSizing: "border-box",
+            padding: "15px 24px",
+            borderRadius: "12px",
+            background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%)",
+            color: "#ffffff",
+            fontSize: "16px",
+            fontWeight: "800",
+            letterSpacing: "-0.2px",
+            textDecoration: "none",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+            boxShadow: "0 6px 18px rgba(67, 56, 202, 0.28)",
+          }}
+        >
+          {/* Light sweep every ~3.6s */}
+          <span
+            className="mentor-sheen-layer"
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: 0,
+              width: "40%",
+              background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent)",
+              animation: "mentor-sheen 3.6s ease-in-out infinite",
+              pointerEvents: "none",
+            }}
+          />
+          <span style={{ position: "relative" }}>Book Your 1-on-1 Mentor Call</span>
+          <span className="mentor-arrow" style={{ position: "relative" }}>→</span>
+        </a>
+
+        <div style={{ fontSize: "11.5px", color: "#64748b", fontWeight: "600" }}>
+          🔒 100% Private Google Meet • Personalised to your report
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export default function StudentSwotForm() {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
@@ -2133,6 +2380,8 @@ export default function StudentSwotForm() {
   const [cachedPdfUrl, setCachedPdfUrl] = useState(null);
   const [hasPaid, setHasPaid] = useState(false);
   const [paymentId, setPaymentId] = useState("");
+
+  const [showMentorCard, setShowMentorCard] = useState(false);
 
   // Rotate through the 11 messages every 1.6 seconds while generating
   useEffect(() => {
@@ -2549,7 +2798,6 @@ const [showStickyCta, setShowStickyCta] = useState(false);
     setHasDownloadedOnce(true);
     setIsPopupFadingOut(false);
 
-    // Start smooth fade-out at 2.6s, fully close at 3.0s
     setTimeout(() => {
       setIsPopupFadingOut(true);
     }, 2600);
@@ -2557,6 +2805,17 @@ const [showStickyCta, setShowStickyCta] = useState(false);
     setTimeout(() => {
       setDownloadPopupState("IDLE");
       setIsPopupFadingOut(false);
+
+      // Reveal the card
+      setShowMentorCard(true);
+
+      // Smooth scroll to the card
+      setTimeout(() => {
+        const el = document.getElementById("mentor-call-card");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 120);
     }, 3000);
   };
 
@@ -2874,6 +3133,11 @@ const isStrong = currentScore >= 80 && currentScore < top1Score;
         : ""
     }
   />
+
+  {/* 1-ON-1 MENTOR CALL SPOTLIGHT */}
+  {showMentorCard && (
+    <MentorCallBanner studentName={answers?.name} />
+  )}
 </div>
 
 <TestimonialCards />

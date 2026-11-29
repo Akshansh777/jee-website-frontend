@@ -779,14 +779,56 @@ body { margin:0; padding:0; background:white; font-family:'Nunito', sans-serif; 
   background: transparent;
 }
 
-/* Mentorship Promo Button Overlay (Page 20) */
-.promo-btn-link {
+/* ========================================================= */
+/* MENTORSHIP PROMO PAGE: YOUTUBE & CTA CLICKABLE HOTSPOTS   */
+/* ========================================================= */
+.yt-hotspot {
   position: absolute;
-  bottom: 50px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 520px;
-  height: 80px;
+  top: 432px;
+  width: 222px;
+  height: 126px;
+  z-index: 100;
+  display: block;
+  cursor: pointer;
+  background: transparent;
+}
+
+/* 1. Prahalaad Nambirajan (Left Thumbnail) */
+.yt-card-1 {
+  left: 46px;
+}
+
+/* 2. Shubh Arst (Center Thumbnail) */
+.yt-card-2 {
+  left: 285px;
+}
+
+/* 3. Sanskar (Right Thumbnail) */
+.yt-card-3 {
+  left: 525px;
+}
+
+/* 4. "Explore mentorship ->" Yellow Pill Button */
+.promo-explore-btn {
+  position: absolute;
+  bottom: 58px;
+  right: 46px;
+  width: 215px;
+  height: 54px;
+  border-radius: 999px;
+  z-index: 100;
+  display: block;
+  cursor: pointer;
+  background: transparent;
+}
+
+/* 5. Bottom Right "www.jeesociety.in" Text */
+.promo-website-link {
+  position: absolute;
+  bottom: 24px;
+  right: 78px;
+  width: 150px;
+  height: 24px;
   z-index: 100;
   display: block;
   cursor: pointer;
@@ -1313,7 +1355,20 @@ body { margin:0; padding:0; background:white; font-family:'Nunito', sans-serif; 
 <div class="page">
   <img src="${images.mentorshipPromo}" class="bg-img" onerror="this.style.display='none'"/>
   <div class="content-layer">
-    <a href="https://www.jeesociety.in" target="_blank" class="promo-btn-link"></a>
+    <!-- Thumbnail 1: Prahalaad Nambirajan -->
+    <a href="https://youtu.be/6f9oh30WDLY?si=8IF2yIKjbfvVArav" target="_blank" class="yt-hotspot yt-card-1"></a>
+
+    <!-- Thumbnail 2: Shubh Arst -->
+    <a href="https://youtu.be/I3yAmY7qm4Y?si=C0eTsfqSu_0E1H0H" target="_blank" class="yt-hotspot yt-card-2"></a>
+
+    <!-- Thumbnail 3: Sanskar -->
+    <a href="https://youtu.be/2VaKRBHdHao?si=mARhzKGSmwM__0A7" target="_blank" class="yt-hotspot yt-card-3"></a>
+
+    <!-- Yellow "Explore mentorship ->" Pill -->
+    <a href="https://www.jeesociety.in" target="_blank" class="promo-explore-btn"></a>
+
+    <!-- Bottom "www.jeesociety.in" Link -->
+    <a href="https://www.jeesociety.in" target="_blank" class="promo-website-link"></a>
   </div>
 </div>
 
